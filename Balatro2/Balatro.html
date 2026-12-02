@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Balatro - Universo de Cartas</title>
+
+    <link rel="stylesheet" href="./css/styles.css">
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+    <header>
+        <h1>BALATRO</h1>
+        <p>Bienvenido a tu universo de cartas</p>
+    </header>
+
+    <main>
+
+        <section id="game-info">
+            <h2>Información del jugador</h2>
+            <p>Inicia una partida para comenzar.</p>
+        </section>
+
+        <section id="universe-3d">
+            <h2>Universo 3D</h2>
+            <div id="game-3d"></div>
+        </section>
+
+        <section id="hand-section">
+            <h2>Tu mano</h2>
+            <div id="hand"></div>
+        </section>
+
+        <section id="game-controls">
+            <button id="start-button">Iniciar partida</button>
+            <button id="play-button">Jugar mano</button>
+            <button id="discard-button">Descartar cartas</button>
+        </section>
+
+        <section id="message">
+            <p>¡Prepárate para jugar!</p>
+        </section>
+
+    </main>
+
+    <script type="module">
+        import { GameView } from "./src/view/GameView.js";
+        import { GameController } from "./src/controller/GameController.js";
+        import { Universe3DView } from "./src/view/Universe3DView.js";
+
+        const view = new GameView();
+        const controller = new GameController("Jugador", view);
+
+        document.getElementById("start-button").addEventListener("click", () => {
+            controller.startGame();
+        });
+
+        document.getElementById("play-button").addEventListener("click", () => {
+            controller.playHand();
+        });
+
+        document.getElementById("discard-button").addEventListener("click", () => {
+            controller.discardCards();
+        });
+
+        const universe = new Universe3DView("game-3d");
+        universe.initialize();
+    </script>
+
+</body>
+</html>

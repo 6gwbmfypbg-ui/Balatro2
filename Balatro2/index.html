@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Balatro - Universo de Cartas</title>
+
+    <link rel="stylesheet" href="./css/styles.css">
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+    <header>
+        <h1>BALATRO</h1>
+        <p>Bienvenido a tu universo de cartas</p>
+    </header>
+
+    <main>
+
+        <!-- Información del jugador y controles -->
+        <div class="game-dashboard">
+
+            <section id="game-info">
+                <h2>Jugador</h2>
+                <p>Inicia una partida para comenzar.</p>
+            </section>
+
+            <section id="game-controls">
+                <h2>Menú de juego</h2>
+
+                <button id="start-button">
+                    Iniciar partida
+                </button>
+
+                <button id="play-button">
+                    Jugar mano
+                </button>
+
+                <button id="discard-button">
+                    Descartar cartas
+                </button>
+
+            </section>
+
+        </div>
+
+        <!-- Mesa de juego -->
+        <section id="hand-section">
+
+            <h2>Mesa de juego</h2>
+
+            <!-- Escenario 3D de Three.js -->
+            <div id="game-3d"></div>
+
+            <!-- Cartas del jugador -->
+            <div id="hand"></div>
+
+        </section>
+
+        <!-- Mensajes del juego -->
+        <section id="message">
+            <p>¡Prepárate para jugar!</p>
+        </section>
+
+    </main>
+
+    <!-- Inicialización del juego -->
+    <script type="module">
+
+        import { GameView } from "./src/view/GameView.js";
+        import { GameController } from "./src/controller/gameController.js";
+        import { Universe3DView } from "./src/view/Universe3DView.js";
+
+        // Crear controlador y vista
+        let controller;
+
+        const view = new GameView((card) => {
+            controller.selectCard(card);
+        });
+
+        controller = new GameController("Jugador", view);
+
+        // Botón para iniciar partida
+        document.getElementById("start-button").addEventListener("click", () => {
+            controller.startGame();
+        });
+
+        // Botón para jugar las cartas seleccionadas
+        document.getElementById("play-button").addEventListener("click", () => {
+            const points = controller.playHand();
+
+            document.getElementById("message").innerHTML =
+                `<p>¡Mano jugada! Puntos obtenidos: ${points}</p>`;
+        });
+
+        // Botón para descartar
+        document.getElementById("discard-button").addEventListener("click", () => {
+            const result = controller.discardCards();
+
+            document.getElementById("message").innerHTML = result
+                ? "<p>Cartas descartadas correctamente.</p>"
+                : "<p>No se pudieron descartar las cartas.</p>";
+        });
+
+        // Inicializar escenario 3D
+        const universe = new Universe3DView("game-3d");
+        universe.initialize();
+
+    </script>
+
+</body>
+</html>

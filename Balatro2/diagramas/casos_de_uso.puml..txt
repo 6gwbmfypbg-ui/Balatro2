@@ -1,0 +1,74 @@
+@startuml
+
+' CONFIGURACION GENERAL
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam actorStyle stickman
+skinparam linetype ortho
+
+' COLORES Y ESTILOS
+skinparam rectangle {
+    BorderColor #D64545
+    BackgroundColor White
+}
+
+skinparam usecase {
+    BackgroundColor White
+    BorderColor Black
+    ArrowColor Black
+}
+
+' ACTOR PRINCIPAL - IZQUIERDA
+actor "Usuario\n(Jugador)" as Usuario
+
+' SISTEMA
+rectangle "BALATRO" {
+
+    ' CASOS DE USO
+    usecase "<color:#2E8B57>Iniciar</color> <color:#D6A000>partida</color>" as UC1
+
+    usecase "<color:#2E8B57>Jugar</color> <color:#D6A000>mano</color>" as UC2
+
+    usecase "<color:#2E8B57>Descartar</color> <color:#D6A000>cartas</color>" as UC3
+
+    usecase "<color:#2E8B57>Superar</color> <color:#D6A000>ciega</color>" as UC4
+
+    usecase "<color:#2E8B57>Gestionar</color> <color:#D6A000>tienda</color>" as UC5
+
+}
+
+' ACTOR SECUNDARIO - DERECHA
+actor "Cliente\n" as Cliente
+
+' CONEXIONES DEL USUARIO
+Usuario -right- UC1
+Usuario -right- UC2
+Usuario -right- UC3
+Usuario -right- UC4
+Usuario -right- UC5
+
+' CONEXIONES DEL CLIENTE
+UC1 -right- Cliente
+UC2 -right- Cliente
+UC3 -right- Cliente
+UC4 -right- Cliente
+UC5 -right- Cliente
+
+' RELACION INCLUDE
+UC4 ..> UC2 : <<include>>
+
+' RELACIONES EXTEND
+UC3 ..> UC2 : <<extend>>
+UC5 ..> UC4 : <<extend>>
+
+' LEYENDA
+legend bottom
+    <color:#2E8B57>VERDE</color> = Verbos (acciones)
+    <color:#D6A000>AMARILLO</color> = Sustantivos
+    Linea continua = Asociacion
+    Linea discontinua = Include / Extend
+endlegend
+
+@enduml
+
